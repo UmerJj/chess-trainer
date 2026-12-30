@@ -1,7 +1,19 @@
 # Chess Trainer
 
-Play chess against a trainer that explains your moves while you play. Everything runs on this
-computer: no account, no internet, nothing is sent anywhere.
+Play chess against a trainer that explains your moves while you play.
+
+**[Play it in your browser](https://umerjj.github.io/chess-trainer/)**, or install it on your PC to get
+the coach that puts everything into personal words.
+
+| | In your browser | On your PC |
+|---|---|---|
+| Reason, counter, better move, hints, practice, progress | yes | yes |
+| Coach | plain notes | a small language model |
+| Opponent and analysis | Stockfish 19 lite | full Stockfish 19 |
+| Your games are kept in | that browser only | `data/progress.db` |
+
+Neither needs an account, and your games are not sent anywhere. The rest of this page is about the PC
+version, unless it says otherwise.
 
 ## Set up on a new computer
 
@@ -73,10 +85,21 @@ delete it.
 
     python -W ignore -m unittest tests.test_trainer
 
+## The online version
+
+`online/` runs the same Python code in the browser with [Pyodide](https://pyodide.org), next to a small
+Stockfish. `python online/build.py` puts it together in `dist/`, which any plain web host can serve;
+`sh online/publish.sh` also puts it on GitHub Pages. To try it on your own PC:
+
+    python -m http.server 8650 --bind 127.0.0.1 --directory dist
+
+The first visit downloads about 16 MB. Clearing the browser's site data deletes the games.
+
 ## Credits
 
 - [Stockfish](https://stockfishchess.org) (GPL-3.0) and [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT), installed separately
 - [Qwen3.5 2B](https://huggingface.co/unsloth/Qwen3.5-2B-GGUF) (Apache-2.0), installed separately
+- [Stockfish.js](https://github.com/nmrugg/stockfish.js) 19.0.2 (GPL-3.0), in `online/stockfish/`; [Pyodide](https://pyodide.org) (MPL-2.0), loaded from jsDelivr
 - [python-chess](https://github.com/niklasf/python-chess) by Niklas Fiekas (GPL-3.0), in `vendor/`
 - Piece drawings by Colin M.L. Burnett (GFDL, BSD and GPL)
 - Opening names from [Lichess](https://github.com/lichess-org/chess-openings) (CC0)

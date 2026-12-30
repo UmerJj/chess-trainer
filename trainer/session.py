@@ -51,6 +51,20 @@ class Session:
         self._clear()
         self._reopen()
 
+    async def handle(self, m: dict) -> None:
+        """Does what the page asks for."""
+        match m.get("do"):
+            case "new_game": await self.new_game(m)
+            case "move": await self.play(str(m["uci"]))
+            case "take_back": await self.take_back()
+            case "play_on": await self.play_on()
+            case "hint": await self.give_hint()
+            case "resign": await self.resign()
+            case "progress": await self.send({"t": "progress", **self.profile.progress()})
+            case "practice_next": await self.practice.next()
+            case "practice_move": await self.practice.attempt(str(m["uci"]))
+            case "practice_show": await self.practice.show()
+
     def _clear(self) -> None:
         self.board = chess.Board()
         self.you = chess.WHITE

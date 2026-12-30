@@ -33,7 +33,7 @@ const colorOf = (side) => (side === "white" ? "w" : "b");
 
 let ws;
 function connect() {
-  ws = new WebSocket(`ws://${location.host}/ws`);
+  ws = globalThis.onlineTrainer?.() ?? new WebSocket(`ws://${location.host}/ws`); // see online/online.js
   ws.onopen = () => ($("offline").hidden = true);
   ws.onmessage = (e) => receive(JSON.parse(e.data));
   ws.onclose = () => {
@@ -456,8 +456,8 @@ function progressView() {
 function renderCoach() {
   const el = $("coachStatus");
   el.dataset.status = S.coach;
-  el.textContent = { ready: "Coach is ready", starting: "Coach is waking up", off: "Coach is asleep", missing: "Coach model not installed, using notes", failed: "Coach could not start, using notes" }[S.coach] || "";
-  el.title = S.hello ? `Language model: ${S.hello.model}, running on this computer` : "";
+  el.textContent = { ready: "Coach is ready", starting: "Coach is waking up", off: "Coach is asleep", missing: "Coach model not installed, using notes", online: "Running in your browser", failed: "Coach could not start, using notes" }[S.coach] || "";
+  el.title = S.hello?.model ? `Language model: ${S.hello.model}, running on this computer` : "";
 }
 
 function go(tab) {

@@ -4,5 +4,8 @@ data/progress.db*
 data/coach/
 .claude/
 
+# made by online/build.py
+dist/
+
 __pycache__/
 *.pyc

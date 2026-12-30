@@ -132,23 +132,12 @@ class App:
         return page
 
     async def handle(self, m: dict) -> None:
-        s = self.session
         self.last_used = time.monotonic()
         if m.get("do") == "new_game" and self.model.status == "failed":
             self.model.status = "off"  # the PC may have been too busy, so try again
         if m.get("do") in ("new_game", "move"):
             self.spawn(self.wake_model())
-        match m.get("do"):
-            case "new_game": await s.new_game(m)
-            case "move": await s.play(str(m["uci"]))
-            case "take_back": await s.take_back()
-            case "play_on": await s.play_on()
-            case "hint": await s.give_hint()
-            case "resign": await s.resign()
-            case "progress": await self.send({"t": "progress", **s.profile.progress()})
-            case "practice_next": await s.practice.next()
-            case "practice_move": await s.practice.attempt(str(m["uci"]))
-            case "practice_show": await s.practice.show()
+        await self.session.handle(m)
 
 
 def leave() -> None:

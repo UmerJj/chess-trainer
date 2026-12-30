@@ -12,9 +12,10 @@ from __future__ import annotations
 import asyncio
 import re
 from dataclasses import dataclass
-from typing import Awaitable, Callable
+from typing import TYPE_CHECKING, Awaitable, Callable
 
-from .llm import LocalModel
+if TYPE_CHECKING:  # the online version has no language model
+    from .llm import LocalModel
 
 BAD = ("inaccuracy", "mistake", "blunder")
 ONLY = ", and no other move came close"  # what makes a find great
