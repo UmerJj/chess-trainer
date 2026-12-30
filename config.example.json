@@ -1,0 +1,9 @@
+{
+  "port": 8642,
+  "stockfish": "C:\\path\\to\\stockfish.exe",
+  "engine_threads": 3,
+  "engine_hash_mb": 64,
+  "llama_server": "C:\\path\\to\\llama.cpp\\llama-server.exe",
+  "model": "C:\\path\\to\\Qwen3.5-2B-Q4_K_M.gguf",
+  "model_threads": 6
+}

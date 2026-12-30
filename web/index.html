@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chess Trainer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231f62b5'/><path d='M5 13h7V9.5C12 6 10 4 7.5 3.5L7 2.5 6 4C4.5 4.8 4 6.5 3.5 8.5L5 9.5 7 8.5C7 10 5 11 5 13Z' fill='%23fff'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Chess Trainer</h1>
+    <nav aria-label="Sections">
+      <button type="button" data-tab="play" aria-current="page">Play</button>
+      <button type="button" data-tab="practice">Practise <span class="count" id="due" hidden></span></button>
+      <button type="button" data-tab="progress">Progress</button>
+    </nav>
+    <p class="coach-status" id="coachStatus" role="status"></p>
+  </header>
+
+  <main id="main" data-tab="play">
+    <section class="table" id="table" aria-label="Chess board">
+      <div class="strip" id="topStrip"></div>
+      <div class="board-row">
+        <div class="chance" id="chance"><span></span></div>
+        <div class="board" id="board"></div>
+      </div>
+      <div class="strip" id="bottomStrip"></div>
+    </section>
+    <aside class="panel" id="panel" aria-label="Trainer"></aside>
+    <section class="progress" id="progress" aria-label="Your progress" hidden></section>
+  </main>
+
+  <p class="offline" id="offline" role="alert" hidden>The trainer has stopped. Start it again and this page will reconnect.</p>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

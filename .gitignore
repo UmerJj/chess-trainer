@@ -1,0 +1,8 @@
+# personal: paths on this computer, games, the coach's saved instructions
+config.json
+data/progress.db*
+data/coach/
+.claude/
+
+__pycache__/
+*.pyc
